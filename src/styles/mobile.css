@@ -1,0 +1,416 @@
+@media (max-width: 759px),
+  (orientation: portrait) and (max-width: 1080px),
+  (max-height: 540px) and (max-width: 1024px) {
+  :root {
+    --bar: 54px;
+    --foot: calc(56px + env(safe-area-inset-bottom));
+  }
+  .desktop {
+    display: none !important;
+  }
+  .phone {
+    display: flex !important;
+  }
+  .header {
+    padding: 0 max(11px, env(safe-area-inset-right)) 0 max(12px, env(safe-area-inset-left));
+    gap: 8px;
+  }
+  .brand {
+    gap: 7px;
+  }
+  .brand b {
+    font-size: 15px;
+    letter-spacing: -0.4px;
+  }
+  .brand img {
+    width: 27px;
+  }
+  .projectName {
+    position: static;
+    transform: none !important;
+    flex: 1;
+    min-width: 0;
+    font-size: 12px;
+    padding: 0 2px;
+    gap: 4px;
+    max-width: none;
+    color: #b9c0ce;
+  }
+  .projectName svg:first-child,
+  .headerActions .gold span {
+    display: none;
+  }
+  .headerActions .gold {
+    width: 32px;
+    height: 32px;
+    margin: 0;
+  }
+  .headerActions .gold.btn svg {
+    display: block;
+    width: 17px;
+  }
+  .app:has(.sheet) .workspace .stageHost {
+    transform: translateY(-27dvh) scale(0.68);
+  }
+  .app:has(.sheet) .viewport .glass {
+    display: none;
+  }
+  .app:has(.sheet) .viewport {
+    background: #11161e;
+  }
+  .app:has(.sheet) .stageHost {
+    mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+  }
+  .sheetHead .iconBtn {
+    touch-action: manipulation;
+  }
+  .headerActions {
+    gap: 2px;
+  }
+  .bottomBar {
+    height: var(--foot);
+    padding: 0 max(12px, env(safe-area-inset-left)) env(safe-area-inset-bottom);
+    justify-content: space-around;
+    background: #181b22;
+    border-top: 1px solid var(--stroke);
+    z-index: 35;
+    flex-shrink: 0;
+  }
+  .bottomBar button {
+    flex: 1;
+    flex-direction: column;
+    gap: 3px;
+    color: #adb4c3;
+    font-size: 11px;
+  }
+  .bottomBar button.active {
+    color: var(--gold);
+  }
+  .bottomBar svg {
+    width: 20px;
+    height: 20px;
+  }
+  .toolstrip,
+  .cornerTools {
+    top: 11px;
+  }
+  .toolstrip {
+    left: max(9px, env(safe-area-inset-left));
+    padding: 3px;
+    gap: 0;
+  }
+  .toolstrip button {
+    height: 40px;
+    min-width: clamp(31px, 9.5vw, 42px);
+    font-size: 10px;
+    gap: 2px;
+  }
+  .cornerTools,
+  .zoom {
+    right: max(9px, env(safe-area-inset-right));
+    padding: 2px;
+  }
+  .cornerTools {
+    flex-direction: column;
+  }
+  .zoom {
+    bottom: 71px;
+  }
+  .zoomVal {
+    display: none;
+  }
+  .views {
+    bottom: 13px;
+    padding: 3px;
+  }
+  .views button {
+    font-size: 11px;
+    padding: 0 10px;
+    gap: 5px;
+  }
+  .views button svg {
+    display: block;
+  }
+  .sheet,
+  .projectMenu {
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    width: 100%;
+    left: 0;
+    right: 0;
+    top: auto;
+    bottom: var(--foot);
+    z-index: 31;
+    height: 54dvh;
+    max-height: calc(100dvh - var(--foot) - var(--bar) - 10px);
+    padding: 0 max(8px, env(safe-area-inset-right)) 0 max(8px, env(safe-area-inset-left));
+    transform: none;
+    border-radius: 20px 20px 0 0;
+    border: 1px solid #ffffff1c;
+    background: #1b1e25fa;
+    backdrop-filter: blur(18px);
+    box-shadow: 0 -15px 55px #02060a4d;
+    overscroll-behavior: contain;
+  }
+  .sheetHead {
+    height: 32px;
+    position: relative;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    touch-action: none;
+  }
+  .sheetHead i {
+    pointer-events: none;
+    width: 44px;
+    height: 4px;
+    border-radius: 3px;
+    background: #767a84;
+  }
+  .sheetHead .iconBtn {
+    position: absolute;
+    right: 3px;
+    top: 1px;
+  }
+  .sheet .tabs {
+    margin: 2px 38px 7px;
+  }
+  .sheet .properties,
+  .sheet .sceneScroll,
+  .sheet .menuContent,
+  .sheet .libraryScroll {
+    padding-bottom: 16px;
+  }
+  .sheet .sidebar,
+  .sheet .inspector {
+    flex: 1;
+  }
+  .sheet .inspectorTitle {
+    height: 36px;
+  }
+  .sheet .menuContent {
+    padding-top: 5px;
+  }
+  .sheet .kindGrid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .sheet .monitor {
+    max-width: 315px;
+    margin: auto;
+  }
+  .sheet .switchRow {
+    height: 36px;
+  }
+  .sheet .visibility {
+    display: none;
+  }
+  .sheet .camRow,
+  .sheet .layerRow {
+    height: 40px;
+  }
+  .sheet .camRow .iconBtn {
+    width: 36px;
+    height: 36px;
+  }
+  .sheet .history {
+    gap: 6px;
+    margin-top: 8px;
+  }
+  .sheet .history button {
+    height: 36px;
+    flex-direction: row;
+    flex: 1;
+  }
+  .sheet .slider {
+    min-height: 39px;
+  }
+  .sheet input[type='range']::-webkit-slider-thumb {
+    height: 17px;
+    width: 17px;
+  }
+  .sheet .btn,
+  .sheet .inspectorFoot .iconBtn {
+    height: 37px;
+  }
+  .sheet .libraryFoot,
+  .sheet .inspectorFoot {
+    padding: 8px 12px;
+  }
+  .sheet .menuGrid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .sheet .swatches button {
+    width: 21px;
+    height: 21px;
+  }
+  .toast {
+    font-size: 12px;
+    width: max-content;
+    top: calc(var(--bar) + 65px);
+  }
+  .shotTitle,
+  .backToEdit {
+    font-size: 11px;
+    top: 10px;
+    padding: 8px;
+  }
+  .shotTitle {
+    left: 10px;
+    max-width: 60vw;
+  }
+  .instruction {
+    top: 74px;
+    max-width: 90vw;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .sheet {
+      animation: up 0.19s ease-out;
+    }
+    @keyframes up {
+      from {
+        transform: translateY(50%);
+        opacity: 0;
+      }
+    }
+  }
+}
+@media (max-width: 365px) {
+  .brand b {
+    display: none;
+  }
+  .views button {
+    padding: 0 7px;
+  }
+  .toolstrip button {
+    min-width: 30px;
+  }
+}
+@media (max-height: 540px) and (max-width: 1024px) {
+  :root {
+    --bar: 42px;
+    --foot: calc(41px + env(safe-area-inset-bottom));
+  }
+  .bottomBar button {
+    flex-direction: row;
+    gap: 8px;
+    font-size: 12px;
+  }
+  .bottomBar svg {
+    width: 16px;
+  }
+  .sheet,
+  .projectMenu {
+    left: auto;
+    width: 56vw;
+    height: calc(100dvh - var(--foot) - var(--bar));
+    border-radius: 13px 0 0 0;
+    padding-left: 5px;
+  }
+  .app:has(.sheet) .workspace .stageHost {
+    width: 44%;
+    transform: none;
+    mask-image: none;
+  }
+  .sheet .library {
+    position: relative;
+  }
+  .sheet .search {
+    margin: 0 0 6px;
+    width: calc(100% - 6px);
+    padding: 5px 8px;
+  }
+  .sheet .libraryFoot {
+    padding: 6px 0;
+  }
+  .sheet .libraryFoot .btn {
+    height: 31px;
+  }
+  .sheet .tabs {
+    margin: 0 45px 5px 14px;
+    z-index: 1;
+    flex-shrink: 0;
+    height: 33px;
+    padding: 1px;
+  }
+  .sheet .sheetHead {
+    position: absolute;
+    right: 4px;
+    top: 2px;
+    width: 37px;
+    z-index: 2;
+  }
+  .sheetHead i {
+    display: none;
+  }
+  .sheet .properties,
+  .sheet .menuContent {
+    padding-top: 4px;
+    padding-right: 37px;
+  }
+  .sheet .inspectorFoot {
+    padding: 4px 14px;
+  }
+  .sheet .fields {
+    min-width: 140px;
+  }
+  .sheet .monitor {
+    margin-bottom: 10px;
+  }
+  .sheet .camRow,
+  .sheet .layerRow {
+    height: 36px;
+  }
+  .zoom {
+    flex-direction: row;
+    bottom: 6px;
+  }
+  .zoom .iconBtn:last-child {
+    border: none;
+  }
+  .views {
+    left: max(9px, env(safe-area-inset-left));
+    transform: none;
+  }
+  .views button {
+    height: 29px;
+  }
+  .sheet .kindGrid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .sheet .menuGrid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .sheet .monitor {
+    max-width: 42%;
+    float: left;
+    margin-right: 17px;
+  }
+  .sheet .formGroup {
+    display: flow-root;
+  }
+  .sheet .inspectorTitle {
+    display: none;
+  }
+  .toolstrip button span {
+    display: none;
+  }
+  .toolstrip button {
+    height: 31px;
+  }
+  .views {
+    bottom: 6px;
+  }
+  .views button {
+    height: 27px;
+  }
+  .cornerTools {
+    flex-direction: row;
+  }
+  .zoom {
+    bottom: 8px;
+  }
+  .instruction {
+    top: 56px;
+  }
+}

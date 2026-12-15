@@ -1,0 +1,173 @@
+.cp-drawing {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  background: #05070bb5;
+  backdrop-filter: blur(8px);
+  display: grid;
+  place-items: center;
+  padding: 3vmin;
+  box-sizing: border-box;
+  color: #f7f6f3;
+  font-size: 14px;
+  line-height: 1.45;
+}
+.cp-drawing-panel {
+  width: min(1160px, 94vw, max(860px, 123dvh));
+  max-height: 94dvh;
+  overflow: hidden;
+  background: #1d2027;
+  border: 1px solid #ffffff23;
+  border-radius: 18px;
+  box-shadow: 0 20px 80px #0007;
+  display: flex;
+  flex-direction: column;
+}
+.cp-drawing-bar,
+.cp-drawing-actions,
+.cp-drawing strong,
+.cp-drawing button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.cp-drawing-bar,
+.cp-drawing-actions {
+  padding: 10px 16px;
+}
+.cp-drawing-bar strong {
+  font-size: 16px;
+  margin-right: auto;
+}
+.cp-drawing-bar strong svg {
+  color: #edc47d;
+}
+.cp-drawing-actions {
+  justify-content: flex-end;
+  flex-wrap: wrap;
+}
+.cp-drawing-actions span {
+  margin-right: auto;
+  font-size: 13px;
+  color: #b3b8c3;
+}
+.cp-drawing button {
+  color: inherit;
+  font: inherit;
+  background: #ffffff0d;
+  padding: 0 12px;
+  height: 36px;
+  border-radius: 9px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.cp-drawing button svg {
+  width: 16px;
+  height: 16px;
+}
+.cp-drawing button:hover {
+  background: #ffffff22;
+}
+.cp-drawing button:focus-visible {
+  outline: 2px solid #edc47d;
+}
+.cp-drawing-bar button {
+  padding: 0 10px;
+}
+.cp-drawing button.cp-drawing-primary {
+  color: #221e17;
+  background: #edc47d;
+  font-weight: 600;
+}
+.cp-drawing button.cp-drawing-primary:hover {
+  background: #f5cf91;
+}
+.cp-drawing-sheets {
+  overflow: auto;
+  overscroll-behavior: contain;
+  touch-action: pan-x pan-y;
+}
+.cp-drawing-sheets > svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.cp-drawing-sheets > svg + svg {
+  margin-top: 8px;
+}
+.cp-drawing-zoom > svg {
+  width: max(145%, 1000px);
+}
+@media (max-width: 720px) {
+  .cp-drawing-actions span {
+    display: none;
+  }
+  .cp-drawing-actions {
+    justify-content: center;
+    padding: 12px 5px;
+    gap: 6px;
+  }
+  .cp-drawing-actions button {
+    font-size: 12px;
+    gap: 4px;
+    padding: 0 7px;
+  }
+}
+@media (max-width: 390px) {
+  .cp-drawing-actions button svg {
+    display: none;
+  }
+}
+@media (max-height: 520px) {
+  .cp-drawing-bar,
+  .cp-drawing-actions {
+    padding-block: 5px;
+  }
+}
+@media print {
+  @page {
+    size: A4 landscape;
+    margin: 9mm;
+    background: white;
+  }
+  :root {
+    color-scheme: light;
+    background: white;
+  }
+  body:has(.cp-drawing) > :not(.cp-drawing) {
+    display: none !important;
+  }
+  html:has(.cp-drawing),
+  body:has(.cp-drawing),
+  .cp-drawing,
+  .cp-drawing-panel,
+  .cp-drawing-sheets {
+    position: static !important;
+    display: block;
+    background: white;
+    padding: 0;
+    margin: 0;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    backdrop-filter: none;
+    width: 100%;
+    height: auto;
+    max-height: none;
+    overflow: visible;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  .cp-drawing-bar,
+  .cp-drawing-actions {
+    display: none;
+  }
+  .cp-drawing-sheets > svg {
+    width: 100%;
+    break-inside: avoid;
+  }
+  .cp-drawing-sheets > svg + svg {
+    break-before: page;
+    margin: 0;
+  }
+}

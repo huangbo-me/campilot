@@ -1,0 +1,247 @@
+.inspectorTitle {
+  height: 53px;
+  flex-shrink: 0;
+  padding: 0 12px 0 17px;
+  font-weight: 600;
+  font-size: 14px;
+  gap: 9px;
+}
+.inspectorTitle .iconBtn {
+  margin-left: auto;
+}
+.inspectorTitle > svg {
+  color: var(--gold);
+}
+.inspectorTitle b {
+  font-size: 11px;
+  color: var(--gold);
+  padding: 2px 7px;
+  background: var(--tint);
+  border-radius: 5px;
+}
+.properties {
+  padding: 0 17px;
+}
+.monitor {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16/9;
+  overflow: hidden;
+  background: #0b0e18;
+  box-shadow: 0 0 0 1px #ffffff14;
+  border-radius: 9px;
+}
+.monitor canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.monitor:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(#0006, transparent 25%, transparent 75%, #0008);
+  pointer-events: none;
+}
+.monitorId,
+.monitor > svg,
+.monitor small {
+  position: absolute;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  color: white;
+  font-weight: 550;
+  text-shadow: 0 1px 3px #000c;
+}
+.monitorId {
+  top: 9px;
+  left: 10px;
+  gap: 6px;
+  font-size: 11px;
+}
+.monitorId i {
+  background: #fb655e;
+}
+.monitor svg {
+  top: 9px;
+  right: 9px;
+  width: 15px;
+}
+.monitor small {
+  right: 9px;
+  bottom: 6px;
+  font-size: 10px;
+}
+.formGroup {
+  padding: 15px 0;
+  border-bottom: 1px solid var(--stroke);
+}
+.formGroup:last-child {
+  border-bottom: 0;
+}
+.formGroup h3 {
+  margin: 0 0 10px;
+  font-size: 13px;
+}
+.fields {
+  display: grid;
+  gap: 9px;
+}
+.fields label,
+.slider,
+.swatches {
+  display: flex;
+  align-items: center;
+  font-size: 12px;
+  gap: 9px;
+  color: #b7becb;
+}
+.fields label > *,
+.xyz label,
+.num {
+  border-radius: 6px;
+  height: 30px;
+  background: var(--field);
+  border: 1px solid var(--stroke);
+  padding: 0 9px;
+  color: var(--text);
+  font-size: 12px;
+}
+.fields label > * {
+  flex: 1;
+  margin-left: 22px;
+}
+.fields option {
+  background: #20232b;
+}
+.xyz {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.xyz label,
+.num {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.xyz label {
+  flex: 1;
+  padding: 0 6px;
+  min-width: 0;
+  font-size: 11px;
+  color: #f09288;
+}
+.xyz label:nth-child(2) {
+  color: #8cdaac;
+}
+.xyz label:nth-child(3) {
+  color: #89bcfa;
+}
+.xyz .num {
+  border: 0;
+  padding: 0;
+  background: none;
+  min-width: 0;
+  width: 100%;
+}
+.num {
+  padding: 0 6px;
+  min-width: 61px;
+  gap: 1px;
+  height: 26px;
+}
+.num input {
+  width: 100%;
+  text-align: right;
+  outline: none;
+}
+.num:focus-within {
+  box-shadow: 0 0 0 1px #e8b458;
+}
+.num small {
+  color: var(--muted);
+  padding-left: 2px;
+}
+.slider {
+  display: grid;
+  grid-template-columns: 54px minmax(30px, 1fr) 62px;
+  min-height: 35px;
+}
+input[type='range'] {
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  border-radius: 3px;
+  background-color: #424855;
+  background-image: linear-gradient(var(--gold), var(--gold));
+  background-repeat: no-repeat;
+  cursor: pointer;
+}
+input[type='range']::-webkit-slider-thumb {
+  appearance: none;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  box-shadow: 0 1px 5px #0007;
+  background: #fff;
+}
+input[type='range']::-moz-range-thumb {
+  width: 13px;
+  height: 13px;
+  border: 0;
+  border-radius: 50%;
+  background: white;
+}
+.swatches {
+  gap: 12px;
+  height: 36px;
+}
+.swatches span {
+  min-width: 51px;
+}
+.swatches button {
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  color: #25211c;
+}
+.swatches button.chosen {
+  outline: 1px solid #ffffffd9;
+  outline-offset: 3px;
+}
+.swatches button svg {
+  width: 12px;
+  stroke-width: 3;
+}
+.extra {
+  color: var(--muted);
+  font-size: 12px;
+  height: 25px;
+  margin-top: 7px;
+}
+.extra svg {
+  width: 14px;
+}
+.inspectorFoot {
+  padding: 13px 17px;
+}
+.danger,
+.danger:hover {
+  color: #ef8c83;
+  background: #de60591a;
+}
+.noSelection {
+  margin: auto;
+  color: var(--muted);
+  text-align: center;
+}
+.noSelection > svg {
+  width: 29px;
+  height: 29px;
+}
+.noSelection p {
+  margin: 12px 0;
+}
